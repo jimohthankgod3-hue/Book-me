@@ -24,8 +24,8 @@ jobs:
           channel: stable
 
       - name: Generate Android project files
-        run: flutter create --platforms=android --project-name=book_me.
-
+        
+        run: flutter create --platforms=android --project-name=book_me --org com.example .
       - name: Get dependencies
         run: flutter pub get
 
