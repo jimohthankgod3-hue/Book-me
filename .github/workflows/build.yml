@@ -25,7 +25,7 @@ jobs:
 
       - name: Generate Android project files
         
-        run: flutter create --platforms=android --org com.bookme --project-name app .
+        run: flutter create --platforms=android --org com.example --project-name book_me .
       - name: Get dependencies
         run: flutter pub get
       - name: Build APK
