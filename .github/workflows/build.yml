@@ -25,7 +25,11 @@ jobs:
 
       - name: Generate Android project files
         
-        run: flutter create --platforms=android --org com.example --project-name book_me .
+        run: flutter create --platforms=android --org com.bookme --project-name app .
+      - name: Add Firebase configuration
+        run: |
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
       - name: Get dependencies
         run: flutter pub get
       - name: Build APK
