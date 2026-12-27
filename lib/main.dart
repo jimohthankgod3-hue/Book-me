@@ -2,10 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp(const BookMeApp());
-}
 
+  try {
+    await Firebase.initializeApp();
+    runApp(const BookMeApp());
+  } catch (e) {
+    runApp(
+      MaterialApp(
+        home: Scaffold(
+          backgroundColor: dark,
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text(
+                'Firebase error:\n$e',
+                style: const TextStyle(color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 const green = Color(0xFF20C878);
 const dark = Color(0xFF101310);
 const panel = Color(0xFF1A211C);
