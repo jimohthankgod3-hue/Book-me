@@ -31,7 +31,7 @@ jobs:
           mkdir -p android/app
           cp google-services.json android/app/google-services.json
             
-            - name: Configure Google Services plugin
+      - name: Configure Google Services plugin
         run: |
           sed -i '/plugins {/a\    id("com.google.gms.google-services") version "4.4.2" apply false' android/settings.gradle.kts
           sed -i '/plugins {/a\    id("com.google.gms.google-services")' android/app/build.gradle.kts
